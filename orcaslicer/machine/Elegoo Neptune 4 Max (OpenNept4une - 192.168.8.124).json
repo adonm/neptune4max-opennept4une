@@ -1,0 +1,46 @@
+{
+    "auxiliary_fan": "1",
+    "from": "User",
+    "gcode_flavor": "klipper",
+    "host_type": "octoprint",
+    "inherits": "Elegoo Neptune 4 Max 0.4 nozzle",
+    "is_custom_defined": "0",
+    "machine_end_gcode": "PRINT_END",
+    "machine_max_acceleration_travel": [
+        "3000",
+        "3000"
+    ],
+    "machine_max_acceleration_x": [
+        "3000",
+        "3000"
+    ],
+    "machine_max_acceleration_y": [
+        "3000",
+        "3000"
+    ],
+    "machine_max_speed_x": [
+        "250",
+        "250"
+    ],
+    "machine_max_speed_y": [
+        "250",
+        "250"
+    ],
+    "machine_start_gcode": "M104 S0 ; let PRINT_START manage hotend heating\nM140 S0 ; let PRINT_START manage bed heating\nM107 ; ensure part & auxiliary fans are off during startup and layer 1\nPRINT_START BED_TEMP=[bed_temperature_initial_layer_single] EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_HEAT_SOAK_MINUTES={if bed_temperature_initial_layer_single >= 75}6{else}3{endif} BED_MESH=adaptive",
+    "name": "Elegoo Neptune 4 Max (OpenNept4une - 192.168.8.124)",
+    "print_host": "http://192.168.8.124",
+    "print_host_webui": "http://192.168.8.124",
+    "printer_settings_id": "Elegoo Neptune 4 Max (OpenNept4une - 192.168.8.124)",
+    "retraction_length": [
+        "0.8"
+    ],
+    "retraction_speed": [
+        "45"
+    ],
+    "deretraction_speed": [
+        "40"
+    ],
+    "thumbnails": "32x32/PNG, 300x300/PNG",
+    "type": "machine",
+    "version": "2.4.0.15"
+}

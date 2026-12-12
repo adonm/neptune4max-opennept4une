@@ -1,0 +1,123 @@
+{
+    "additional_cooling_fan_speed": [
+        "0"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "compatible_printers": [
+        "Elegoo Neptune 4 Max 0.4 nozzle",
+        "Elegoo Neptune 4 Max (OpenNept4une - 192.168.8.124)"
+    ],
+    "cool_plate_temp": [
+        "80"
+    ],
+    "cool_plate_temp_initial_layer": [
+        "80"
+    ],
+    "enable_pressure_advance": [
+        "1"
+    ],
+    "eng_plate_temp": [
+        "80"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "80"
+    ],
+    "fan_max_speed": [
+        "45"
+    ],
+    "fan_min_speed": [
+        "20"
+    ],
+    "filament_colour": [
+        "#FF7043"
+    ],
+    "filament_deretraction_speed": [
+        "30"
+    ],
+    "filament_flow_ratio": [
+        "0.95"
+    ],
+    "filament_max_volumetric_speed": [
+        "14"
+    ],
+    "filament_notes": [
+        "Tuned for PETG Pro (eSUN PETG Pro, Elegoo Rapid PETG, Overture PETG) on Neptune 4 Max (OpenNept4une, Textured PEI). 245C nozzle, 80C bed (auto 6-min heat soak), 0.95 flow, PA 0.042, 14 mm3/s max flow. Gentle 20-45% toolhead cooling (75% overhangs), big rear aux fan OFF (M106 P2 S0; also flip rear bar switch OFF if on stock parallel wiring)."
+    ],
+    "filament_retraction_length": [
+        "1"
+    ],
+    "filament_retraction_speed": [
+        "35"
+    ],
+    "filament_settings_id": [
+        "PETG Pro @Neptune 4 Max (OpenNept4une)"
+    ],
+    "filament_start_gcode": [
+        ""
+    ],
+    "filament_type": [
+        "PETG"
+    ],
+    "filament_wipe": [
+        "1"
+    ],
+    "filament_wipe_distance": [
+        "2"
+    ],
+    "filament_z_hop": [
+        "0.4"
+    ],
+    "from": "User",
+    "full_fan_speed_layer": [
+        "5"
+    ],
+    "hot_plate_temp": [
+        "80"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "80"
+    ],
+    "inherits": "Elegoo Rapid PETG @EN4 Series",
+    "is_custom_defined": "0",
+    "name": "PETG Pro @Neptune 4 Max (OpenNept4une)",
+    "nozzle_temperature": [
+        "245"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "245"
+    ],
+    "nozzle_temperature_range_high": [
+        "265"
+    ],
+    "nozzle_temperature_range_low": [
+        "230"
+    ],
+    "overhang_fan_speed": [
+        "75"
+    ],
+    "overhang_fan_threshold": [
+        "25%"
+    ],
+    "pressure_advance": [
+        "0.042"
+    ],
+    "slow_down_for_layer_cooling": [
+        "1"
+    ],
+    "slow_down_layer_time": [
+        "10"
+    ],
+    "slow_down_min_speed": [
+        "20"
+    ],
+    "textured_plate_temp": [
+        "80"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "80"
+    ],
+    "type": "filament",
+    "version": "2.4.0.15"
+}

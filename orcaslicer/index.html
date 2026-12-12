@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neptune 4 Max — OrcaSlicer Profiles</title>
+<style>
+  :root { color-scheme: dark; --bg:#16181d; --card:#20242c; --accent:#2196f3; --ok:#4caf50; --muted:#9aa4b2; --border:#2e3440; }
+  body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:#e6edf3; line-height:1.5; }
+  .wrap { max-width: 780px; margin: 36px auto; padding: 0 20px; }
+  h1 { margin: 0 0 6px; font-size: 1.7rem; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+  h2 { margin: 0 0 10px; font-size: 1.1rem; }
+  .cmd { display:flex; gap:8px; align-items:center; background:#111318; border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-family: ui-monospace, monospace; font-size:0.9rem; overflow-x:auto; }
+  .cmd code { flex:1; white-space:nowrap; }
+  button, .btn { background: var(--accent); color:#fff; border:none; border-radius:6px; padding:8px 14px; font-weight:600; cursor:pointer; text-decoration:none; display:inline-block; font-size:0.88rem; }
+  button:hover, .btn:hover { filter: brightness(1.1); }
+  .btn-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+  .btn-sec { background:#2d333f; }
+  ul { margin: 8px 0 0 18px; padding: 0; }
+  li { margin: 4px 0; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Elegoo Neptune 4 Max — OrcaSlicer Profiles</h1>
+  <p class="sub">OpenNept4une &middot; Klipper v0.14 &middot; PLA+ &amp; PETG Pro &middot; Native <code>M106 P2</code> Aux Fan Support</p>
+
+  <div class="card">
+    <h2>Linux / macOS One-Line Install (Flatpak, AppImage &amp; Native)</h2>
+    <div class="cmd">
+      <code id="sh-cmd">curl -fsSL http://192.168.8.124/orcaslicer/install.sh | bash</code>
+      <button onclick="copyCmd('sh-cmd', this)">Copy</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Windows PowerShell One-Line Install</h2>
+    <div class="cmd">
+      <code id="ps-cmd">irm http://192.168.8.124/orcaslicer/install.ps1 | iex</code>
+      <button onclick="copyCmd('ps-cmd', this)">Copy</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Direct Downloads</h2>
+    <div class="btn-row">
+      <a class="btn" href="Neptune4Max-OrcaSlicer-Profiles.zip" download>Download ZIP Bundle</a>
+      <a class="btn btn-sec" href="install.sh" download>install.sh</a>
+      <a class="btn btn-sec" href="install.ps1" download>install.ps1</a>
+      <a class="btn btn-sec" href="/">Back to Fluidd</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What's Included</h2>
+    <ul>
+      <li><b>Printer:</b> <code>Elegoo Neptune 4 Max (OpenNept4une - 192.168.8.124)</code> — auto 3 min (PLA+) / 6 min (PETG Pro) heat soak, adaptive bed mesh, KAMP purge, <code>M106 P2</code> aux fan.</li>
+      <li><b>PLA+:</b> 220/215&deg;C nozzle, 65/60&deg;C bed, 0.98 flow, PA 0.030, 21 mm&sup3;/s, 65&ndash;85% toolhead (100% overhangs) + 60% big rear aux fan (off layer 1).</li>
+      <li><b>PETG Pro:</b> 245&deg;C nozzle, 80&deg;C bed, 0.95 flow, PA 0.042, 14 mm&sup3;/s, 20&ndash;45% toolhead (75% overhangs), big rear aux fan OFF.</li>
+      <li><b>Processes:</b> <code>0.20mm Quality</code>, <code>0.16mm Fine</code>, <code>0.28mm Fast Structural</code> (gyroid, 3 walls, arc fitting, exclude_object).</li>
+    </ul>
+    <p class="muted" style="margin-top:12px;">
+      <b>Big Rear Fan Bar:</b> On stock parallel wiring, leave the bar's switch <b>ON</b> for PLA+ and flip it <b>OFF</b> for PETG Pro. If moved to mainboard header <code>FAN3 (PC9)</code>, Klipper's <code>M106 P2</code> macro controls it automatically per filament.
+    </p>
+  </div>
+</div>
+<script>
+const host = window.location.host || '192.168.8.124';
+const hostname = window.location.hostname || '192.168.8.124';
+document.getElementById('sh-cmd').textContent = `curl -fsSL http://${host}/orcaslicer/install.sh | PRINTER_HOST=${hostname} bash`;
+document.getElementById('ps-cmd').textContent = `$env:PRINTER_HOST="${hostname}"; irm http://${host}/orcaslicer/install.ps1 | iex`;
+function copyCmd(id, btn) {
+  navigator.clipboard.writeText(document.getElementById(id).textContent);
+  const old = btn.textContent; btn.textContent = 'Copied!';
+  setTimeout(() => btn.textContent = old, 1500);
+}
+</script>
+</body>
+</html>

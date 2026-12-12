@@ -1,0 +1,60 @@
+# Elegoo Neptune 4 Max — OpenNept4une + OrcaSlicer Setup
+
+Reference configuration, Klipper macros, and tuned OrcaSlicer `2.5+` presets (**PLA+** & **PETG Pro**) for an **Elegoo Neptune 4 Max (`ZNP-K1-V2.0`, ribbon printhead)** running **OpenNept4une** + **Klipper `v0.14`**.
+
+---
+
+## Quick Install OrcaSlicer Profiles
+
+### From GitHub (works anywhere, no printer LAN required)
+**Linux / macOS (Flatpak, AppImage, Native):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/adonm/neptune4max-opennept4une/main/orcaslicer/install.sh | bash
+```
+**Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/adonm/neptune4max-opennept4une/main/orcaslicer/install.ps1 | iex
+```
+*(Override the printer IP if needed with `PRINTER_HOST=192.168.x.y`.)*
+
+### From the Printer Frontend (LAN)
+- Landing page & ZIP download: `http://192.168.8.124/orcaslicer/` (also visible in Fluidd under **Configuration → `orcaslicer/`**)
+- Linux / macOS: `curl -fsSL http://192.168.8.124/orcaslicer/install.sh | bash`
+- Windows: `irm http://192.168.8.124/orcaslicer/install.ps1 | iex`
+
+---
+
+## What's Included
+
+### OrcaSlicer Presets (`orcaslicer/`)
+| Type | Preset | Key Settings |
+| --- | --- | --- |
+| **Machine** | `Elegoo Neptune 4 Max (OpenNept4une - 192.168.8.124)` | Klipper `PRINT_START` with auto **3 min (PLA+)** / **6 min (PETG Pro)** bed heat soak, `BED_MESH=adaptive`, KAMP `LINE_PURGE`, `250 mm/s` / `3000 mm/s²` limits, native `M106 P2` auxiliary fan (`auxiliary_fan: 1`). |
+| **Filament** | `PLA+ @Neptune 4 Max (OpenNept4une)` | `220/215°C` nozzle, `65/60°C` Textured PEI, `0.98` flow, PA `0.030`, `21 mm³/s` max flow, `0.7 mm @ 45 mm/s` retract, `65–85%` toolhead (`100%` overhangs) + **`60%` big rear aux fan** (`M106 P2 S153`, off layer 1). |
+| **Filament** | `PETG Pro @Neptune 4 Max (OpenNept4une)` | `245°C` nozzle, `80°C` Textured PEI (auto 6-min soak), `0.95` flow, PA `0.042`, `14 mm³/s` max flow, `1.0 mm @ 35 mm/s` retract + `2.0 mm` wipe, gentle `20–45%` toolhead (`75%` overhangs), **big rear aux fan OFF** (`M106 P2 S0`). |
+| **Process** | `0.20mm Quality @Neptune 4 Max Upgraded` | Everyday default: 3 walls, `inner-outer-inner`, `precise_outer_wall`, 15% gyroid, scarf external seam, `140 mm/s` outer wall (`2000 mm/s²`), arc fitting, `exclude_object`. |
+| **Process** | `0.16mm Fine @Neptune 4 Max Upgraded` | High detail (`120 mm/s` outer wall, `1800 mm/s²`). |
+| **Process** | `0.28mm Fast Structural @Neptune 4 Max Upgraded` | Large functional 420 mm parts: 3 walls, 20% gyroid, `0.28 mm` layers. |
+
+### Klipper Auxiliary Fan Macro (`klipper/user_settings.cfg`)
+Maps OrcaSlicer's `M106 P2 Sxxx` / `M107 P2` commands to `[fan_generic fan3]` (`PC9`) while preserving normal `M106` / `M106 P0` on `[fan]` (`PB7`) and shutting off **both** fans on `M107`.
+
+- **Stock wiring:** Elegoo splits the big rear gantry fan bar in parallel with `[fan]` (`PB7`) through its top toggle switch. Leave the switch **ON** for PLA+ and **OFF** for PETG Pro.
+- **Independent software control:** Move the gantry fan bar's plug to the unused **`FAN3` (`PC9`)** header on the mainboard — Klipper + OrcaSlicer will then control it automatically per filament (`60%` PLA+, `0%` PETG Pro) with zero config changes.
+
+---
+
+## Deploying Updates to the Printer
+```bash
+./scripts/deploy-to-printer.sh mks@192.168.8.124
+```
+Rebuilds `Neptune4Max-OrcaSlicer-Profiles.zip`, uploads `orcaslicer/` and `klipper/user_settings.cfg`, ensures nginx serves `/orcaslicer/` on Fluidd & Mainsail, and restarts Klipper.
+
+---
+
+## Hardware & OpenNept4une Notes (`ZNP-K1-V2.0`)
+- **Board:** `ZNP-K1-V2.0` (RK3328 SoC + 8 GB eMMC + STM32F402 MCU on `/dev/ttyS0`).
+- **STM32 Bootloader (`Simple Boot V0.8, 2023-03-01`):** TX-only debug UART (`115200 8N1`); flashes `elegoo_k1.bin` / `X_4.bin` from the onboard hidden microSD slot behind the front I/O bezel (FAT32).
+- **`power_monitor.service` (OpenNept4une #458):** Disabled on this N4 Max due to false HIGH pulses on `gpiochip1` line 10 causing spurious power-offs.
+- **Held Armbian packages:** Keep `linux-dtb-current-rockchip64`, `linux-image-current-rockchip64`, `linux-headers-current-rockchip64`, and `armbian-firmware` pinned via `apt-mark hold` so the custom `rk3328-znp-k1-v2x.dtb` is never overwritten.
+- **Upstream bugfix PRs submitted to `OpenNeptune3D/OpenNept4une` (`dev`):** [#461](https://github.com/OpenNeptune3D/OpenNept4une/pull/461), [#462](https://github.com/OpenNeptune3D/OpenNept4une/pull/462), [#463](https://github.com/OpenNeptune3D/OpenNept4une/pull/463), [#464](https://github.com/OpenNeptune3D/OpenNept4une/pull/464).

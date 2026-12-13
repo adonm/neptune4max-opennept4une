@@ -32,9 +32,9 @@ irm https://raw.githubusercontent.com/adonm/neptune4max-opennept4une/main/orcasl
 | **Machine** | `Elegoo Neptune 4 Max (OpenNept4une - 192.168.8.124)` | Klipper `PRINT_START` with auto **3 min (PLA+)** / **6 min (PETG Pro)** bed heat soak, `BED_MESH=adaptive`, KAMP `LINE_PURGE`, `250 mm/s` / `3000 mm/s²` limits, native `M106 P2` auxiliary fan (`auxiliary_fan: 1`). |
 | **Filament** | `PLA+ @Neptune 4 Max (OpenNept4une)` | `220/215°C` nozzle, `65/60°C` Textured PEI, `0.98` flow, PA `0.030`, `21 mm³/s` max flow, `0.7 mm @ 45 mm/s` retract, `65–85%` toolhead (`100%` overhangs) + **`60%` big rear aux fan** (`M106 P2 S153`, off layer 1). |
 | **Filament** | `PETG Pro @Neptune 4 Max (OpenNept4une)` | `250/245°C` nozzle, `85/80°C` Textured PEI (auto 6-min soak), `0.96` flow, PA `0.042`, `14 mm³/s` max flow, `0.8 mm @ 35 mm/s` retract + `0.3 mm` z-hop + `2.0 mm` wipe, auto `SET_GCODE_OFFSET Z_ADJUST=-0.06` for `80–85°C` probe thermal drift, gentle `20–45%` toolhead (`75%` overhangs), **big rear aux fan OFF** (`M106 P2 S0`). |
-| **Process** | `0.20mm Quality @Neptune 4 Max Upgraded` | Everyday default: `0.24 mm` × `0.50 mm` first layer (`22 mm/s` walls, `100 mm/s` travel, `400/500 mm/s²` accel, `1.02` L1 flow, small-perimeter slowdown, `reduce_crossing_wall`), 3 walls, `inner-outer-inner`, `precise_outer_wall`, 15% gyroid, scarf external seam, `140 mm/s` outer wall (`2000 mm/s²`), arc fitting, `exclude_object`. |
-| **Process** | `0.16mm Fine @Neptune 4 Max Upgraded` | High detail with the same gentle `0.24 mm` first-layer adhesion profile (`120 mm/s` outer wall, `1800 mm/s²`). |
-| **Process** | `0.28mm Fast Structural @Neptune 4 Max Upgraded` | Large functional 420 mm parts: gentle `0.28 mm` first layer (`25 mm/s`), 3 walls, 20% gyroid, `0.28 mm` layers. |
+| **Process** | `0.20mm Quality @Neptune 4 Max Upgraded` | Everyday default: `0.24 mm` × `0.50 mm` first layer (`22 mm/s` walls, `100 mm/s` travel, `400/500 mm/s²` accel, `1.02` L1 flow, small-perimeter slowdown, `reduce_crossing_wall`, clean `4 mm` `outer_only` brim with `0.15 mm` gap), 3 walls, `inner-outer-inner`, `precise_outer_wall`, 15% gyroid, scarf external seam, `140 mm/s` outer wall (`2000 mm/s²`), arc fitting, `exclude_object`. |
+| **Process** | `0.16mm Fine @Neptune 4 Max Upgraded` | High detail with the same gentle `0.24 mm` first-layer & `4 mm` `outer_only` brim defaults (`120 mm/s` outer wall, `1800 mm/s²`). |
+| **Process** | `0.28mm Fast Structural @Neptune 4 Max Upgraded` | Large functional 420 mm parts: gentle `0.28 mm` first layer (`25 mm/s`, `4 mm` `outer_only` brim), 3 walls, 20% gyroid, `0.28 mm` layers. |
 
 ### Klipper Overrides (`klipper/user_settings.cfg`)
 - **Auxiliary fan macro:** Maps OrcaSlicer's `M106 P2 Sxxx` / `M107 P2` commands to `[fan_generic fan3]` (`PC9`) while preserving normal `M106` / `M106 P0` on `[fan]` (`PB7`) and shutting off **both** fans on `M107`.
@@ -49,8 +49,10 @@ irm https://raw.githubusercontent.com/adonm/neptune4max-opennept4une/main/orcasl
 ## Deploying Updates to the Printer
 ```bash
 ./scripts/deploy-to-printer.sh mks@192.168.8.124
+./scripts/harden-host.sh mks@192.168.8.124
 ```
-Rebuilds `Neptune4Max-OrcaSlicer-Profiles.zip`, uploads `orcaslicer/` and `klipper/user_settings.cfg`, ensures nginx serves `/orcaslicer/` on Fluidd & Mainsail, and restarts Klipper.
+- `deploy-to-printer.sh`: Rebuilds `Neptune4Max-OrcaSlicer-Profiles.zip`, uploads `orcaslicer/` and `klipper/user_settings.cfg`, ensures nginx serves `/orcaslicer/` on Fluidd & Mainsail, and restarts Klipper.
+- `harden-host.sh`: Installs the low-IRQ RK3328 `ustreamer` USB webcam service (`host/start-webcam.sh` with `--slowdown`, `8 fps`, `3` buffers — cuts idle `xhci-hcd` IRQs >3× from `~1,550/s` to `~490/s`) and disables noisy Debian background timers (`apt-daily`, `apt-daily-upgrade`, `man-db`, `dpkg-db-backup`, `e2scrub_all`) so eMMC/RAM are never hammered mid-print.
 
 ---
 

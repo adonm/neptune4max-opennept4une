@@ -1,0 +1,15 @@
+[Unit]
+Description=uStreamer USB Webcam Service (OpenNept4une)
+After=network.target
+
+[Service]
+Type=simple
+User=mks
+Group=video
+ExecStart=/usr/local/bin/start-webcam.sh
+Restart=always
+RestartSec=3
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

@@ -13,7 +13,7 @@
         "80"
     ],
     "cool_plate_temp_initial_layer": [
-        "80"
+        "85"
     ],
     "enable_pressure_advance": [
         "1"
@@ -22,7 +22,7 @@
         "80"
     ],
     "eng_plate_temp_initial_layer": [
-        "80"
+        "85"
     ],
     "fan_max_speed": [
         "45"
@@ -37,16 +37,16 @@
         "30"
     ],
     "filament_flow_ratio": [
-        "0.95"
+        "0.96"
     ],
     "filament_max_volumetric_speed": [
         "14"
     ],
     "filament_notes": [
-        "Tuned for PETG Pro (eSUN PETG Pro, Elegoo Rapid PETG, Overture PETG) on Neptune 4 Max (OpenNept4une, Textured PEI). 245C nozzle, 80C bed (auto 6-min heat soak), 0.95 flow, PA 0.042, 14 mm3/s max flow. Gentle 20-45% toolhead cooling (75% overhangs), big rear aux fan OFF (M106 P2 S0; also flip rear bar switch OFF if on stock parallel wiring)."
+        "Tuned for PETG Pro (eSUN PETG Pro, Elegoo Rapid PETG, Overture PETG) on Neptune 4 Max (OpenNept4une, Textured PEI). 250/245C nozzle, 85/80C bed (auto 6-min heat soak), 0.96 flow, PA 0.042, 0.8mm direct-drive retract, 0.3mm z-hop, 14 mm3/s max flow. Auto Z_ADJUST=-0.06 in filament_start_gcode compensates N4Max inductive probe thermal drift at 80-85C. Gentle 20-45% toolhead cooling (75% overhangs), big rear aux fan OFF."
     ],
     "filament_retraction_length": [
-        "1"
+        "0.8"
     ],
     "filament_retraction_speed": [
         "35"
@@ -55,7 +55,7 @@
         "PETG Pro @Neptune 4 Max (OpenNept4une)"
     ],
     "filament_start_gcode": [
-        ""
+        "SET_GCODE_OFFSET Z_ADJUST=-0.06 MOVE=1 ; compensate N4Max inductive probe thermal drift at 80-85C PETG bed temp"
     ],
     "filament_type": [
         "PETG"
@@ -67,7 +67,7 @@
         "2"
     ],
     "filament_z_hop": [
-        "0.4"
+        "0.3"
     ],
     "from": "User",
     "full_fan_speed_layer": [
@@ -77,7 +77,7 @@
         "80"
     ],
     "hot_plate_temp_initial_layer": [
-        "80"
+        "85"
     ],
     "inherits": "Elegoo Rapid PETG @EN4 Series",
     "is_custom_defined": "0",
@@ -86,7 +86,7 @@
         "245"
     ],
     "nozzle_temperature_initial_layer": [
-        "245"
+        "250"
     ],
     "nozzle_temperature_range_high": [
         "265"
@@ -116,7 +116,7 @@
         "80"
     ],
     "textured_plate_temp_initial_layer": [
-        "80"
+        "85"
     ],
     "type": "filament",
     "version": "2.4.0.15"

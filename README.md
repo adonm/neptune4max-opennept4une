@@ -31,13 +31,15 @@ irm https://raw.githubusercontent.com/adonm/neptune4max-opennept4une/main/orcasl
 | --- | --- | --- |
 | **Machine** | `Elegoo Neptune 4 Max (OpenNept4une - 192.168.8.124)` | Klipper `PRINT_START` with auto **3 min (PLA+)** / **6 min (PETG Pro)** bed heat soak, `BED_MESH=adaptive`, KAMP `LINE_PURGE`, `250 mm/s` / `3000 mm/s²` limits, native `M106 P2` auxiliary fan (`auxiliary_fan: 1`). |
 | **Filament** | `PLA+ @Neptune 4 Max (OpenNept4une)` | `220/215°C` nozzle, `65/60°C` Textured PEI, `0.98` flow, PA `0.030`, `21 mm³/s` max flow, `0.7 mm @ 45 mm/s` retract, `65–85%` toolhead (`100%` overhangs) + **`60%` big rear aux fan** (`M106 P2 S153`, off layer 1). |
-| **Filament** | `PETG Pro @Neptune 4 Max (OpenNept4une)` | `245°C` nozzle, `80°C` Textured PEI (auto 6-min soak), `0.95` flow, PA `0.042`, `14 mm³/s` max flow, `1.0 mm @ 35 mm/s` retract + `2.0 mm` wipe, gentle `20–45%` toolhead (`75%` overhangs), **big rear aux fan OFF** (`M106 P2 S0`). |
-| **Process** | `0.20mm Quality @Neptune 4 Max Upgraded` | Everyday default: 3 walls, `inner-outer-inner`, `precise_outer_wall`, 15% gyroid, scarf external seam, `140 mm/s` outer wall (`2000 mm/s²`), arc fitting, `exclude_object`. |
-| **Process** | `0.16mm Fine @Neptune 4 Max Upgraded` | High detail (`120 mm/s` outer wall, `1800 mm/s²`). |
-| **Process** | `0.28mm Fast Structural @Neptune 4 Max Upgraded` | Large functional 420 mm parts: 3 walls, 20% gyroid, `0.28 mm` layers. |
+| **Filament** | `PETG Pro @Neptune 4 Max (OpenNept4une)` | `250/245°C` nozzle, `85/80°C` Textured PEI (auto 6-min soak), `0.96` flow, PA `0.042`, `14 mm³/s` max flow, `0.8 mm @ 35 mm/s` retract + `0.3 mm` z-hop + `2.0 mm` wipe, auto `SET_GCODE_OFFSET Z_ADJUST=-0.06` for `80–85°C` probe thermal drift, gentle `20–45%` toolhead (`75%` overhangs), **big rear aux fan OFF** (`M106 P2 S0`). |
+| **Process** | `0.20mm Quality @Neptune 4 Max Upgraded` | Everyday default: `0.24 mm` × `0.50 mm` first layer (`22 mm/s` walls, `100 mm/s` travel, `400/500 mm/s²` accel, `1.02` L1 flow, small-perimeter slowdown, `reduce_crossing_wall`), 3 walls, `inner-outer-inner`, `precise_outer_wall`, 15% gyroid, scarf external seam, `140 mm/s` outer wall (`2000 mm/s²`), arc fitting, `exclude_object`. |
+| **Process** | `0.16mm Fine @Neptune 4 Max Upgraded` | High detail with the same gentle `0.24 mm` first-layer adhesion profile (`120 mm/s` outer wall, `1800 mm/s²`). |
+| **Process** | `0.28mm Fast Structural @Neptune 4 Max Upgraded` | Large functional 420 mm parts: gentle `0.28 mm` first layer (`25 mm/s`), 3 walls, 20% gyroid, `0.28 mm` layers. |
 
-### Klipper Auxiliary Fan Macro (`klipper/user_settings.cfg`)
-Maps OrcaSlicer's `M106 P2 Sxxx` / `M107 P2` commands to `[fan_generic fan3]` (`PC9`) while preserving normal `M106` / `M106 P0` on `[fan]` (`PB7`) and shutting off **both** fans on `M107`.
+### Klipper Overrides (`klipper/user_settings.cfg`)
+- **Auxiliary fan macro:** Maps OrcaSlicer's `M106 P2 Sxxx` / `M107 P2` commands to `[fan_generic fan3]` (`PC9`) while preserving normal `M106` / `M106 P0` on `[fan]` (`PB7`) and shutting off **both** fans on `M107`.
+- **Y-axis TMC2209 thermal fix:** `[tmc2209 stepper_y]` set to `run_current: 1.2` + `stealthchop_threshold: 0` (SpreadCycle) to prevent `otpw` (`120°C`) on long prints with the heavy 420 mm bed.
+- **Inductive probe repeatability:** `[probe]` tightened to `samples_tolerance: 0.015` with `samples_tolerance_retries: 5` so hot-bed thermal probe outliers are automatically re-sampled.
 
 - **Stock wiring:** Elegoo splits the big rear gantry fan bar in parallel with `[fan]` (`PB7`) through its top toggle switch. Leave the switch **ON** for PLA+ and **OFF** for PETG Pro.
 - **Independent software control:** Move the gantry fan bar's plug to the unused **`FAN3` (`PC9`)** header on the mainboard — Klipper + OrcaSlicer will then control it automatically per filament (`60%` PLA+, `0%` PETG Pro) with zero config changes.

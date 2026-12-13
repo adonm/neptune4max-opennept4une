@@ -59,8 +59,8 @@
     <ul>
       <li><b>Printer:</b> <code>Elegoo Neptune 4 Max (OpenNept4une - 192.168.8.124)</code> — auto 3 min (PLA+) / 6 min (PETG Pro) heat soak, adaptive bed mesh, KAMP purge, <code>M106 P2</code> aux fan.</li>
       <li><b>PLA+:</b> 220/215&deg;C nozzle, 65/60&deg;C bed, 0.98 flow, PA 0.030, 21 mm&sup3;/s, 65&ndash;85% toolhead (100% overhangs) + 60% big rear aux fan (off layer 1).</li>
-      <li><b>PETG Pro:</b> 250/245&deg;C nozzle, 85/80&deg;C bed, 0.96 flow, PA 0.042, 0.8 mm retract, auto <code>Z_ADJUST=-0.06</code> hot-bed probe compensation, 20&ndash;45% toolhead (75% overhangs), big rear aux fan OFF.</li>
-      <li><b>Processes:</b> <code>0.20mm Quality</code>, <code>0.16mm Fine</code>, <code>0.28mm Fast Structural</code> — gentle 0.24 mm first layer (22 mm/s walls, 100 mm/s travel, 400/500 mm/s&sup2; accel, small-perimeter slowdown, avoid-crossing-walls), gyroid, 3 walls, arc fitting, exclude_object.</li>
+      <li><b>PETG Pro:</b> 248/240&deg;C nozzle, 85/80&deg;C bed, 0.94 flow, PA 0.042, 0.8 mm retract + 0.4 mm z-hop, auto <code>Z_ADJUST=-0.06</code> hot-bed probe compensation, 35&ndash;60% toolhead (85% overhangs, off layers 1&ndash;2), big rear aux fan OFF.</li>
+      <li><b>Processes:</b> <code>0.20mm Quality</code>, <code>0.16mm Fine</code>, <code>0.28mm Fast Structural</code> — <b>Arachne</b> walls (zero thin-wall gap-infill tearing), calm fine-detail speeds (55/65/110 mm/s outer walls, 220&ndash;300 mm/s travel, tuned overhang ramp), gentle 0.24 mm first layer, gyroid, 3 walls, arc fitting, exclude_object.</li>
     </ul>
     <p class="muted" style="margin-top:12px;">
       <b>Big Rear Fan Bar:</b> On stock parallel wiring, leave the bar's switch <b>ON</b> for PLA+ and flip it <b>OFF</b> for PETG Pro. If moved to mainboard header <code>FAN3 (PC9)</code>, Klipper's <code>M106 P2</code> macro controls it automatically per filament.

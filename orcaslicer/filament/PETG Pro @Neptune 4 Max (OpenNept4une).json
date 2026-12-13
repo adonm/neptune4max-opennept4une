@@ -3,7 +3,7 @@
         "0"
     ],
     "close_fan_the_first_x_layers": [
-        "3"
+        "2"
     ],
     "compatible_printers": [
         "Elegoo Neptune 4 Max 0.4 nozzle",
@@ -25,10 +25,10 @@
         "85"
     ],
     "fan_max_speed": [
-        "45"
+        "60"
     ],
     "fan_min_speed": [
-        "20"
+        "35"
     ],
     "filament_colour": [
         "#FF7043"
@@ -37,13 +37,13 @@
         "30"
     ],
     "filament_flow_ratio": [
-        "0.96"
+        "0.94"
     ],
     "filament_max_volumetric_speed": [
-        "14"
+        "12"
     ],
     "filament_notes": [
-        "Tuned for PETG Pro (eSUN PETG Pro, Elegoo Rapid PETG, Overture PETG) on Neptune 4 Max (OpenNept4une, Textured PEI). 250/245C nozzle, 85/80C bed (auto 6-min heat soak), 0.96 flow, PA 0.042, 0.8mm direct-drive retract, 0.3mm z-hop, 14 mm3/s max flow. Auto Z_ADJUST=-0.06 in filament_start_gcode compensates N4Max inductive probe thermal drift at 80-85C. Gentle 20-45% toolhead cooling (75% overhangs), big rear aux fan OFF."
+        "Tuned for PETG Pro (eSUN PETG Pro, Elegoo Rapid PETG, Overture PETG) on Neptune 4 Max (OpenNept4une, Textured PEI). 248/240C nozzle, 85/80C bed (auto 6-min heat soak), 0.94 flow, PA 0.042, 0.8mm direct-drive retract, 0.4mm z-hop, 1.2mm wipe, 12 mm3/s max flow. Auto Z_ADJUST=-0.06 in filament_start_gcode compensates N4Max inductive probe thermal drift at 80-85C. Crisp fine-detail cooling: 35-60% toolhead (85% overhangs, off layers 1-2), big rear aux fan OFF."
     ],
     "filament_retraction_length": [
         "0.8"
@@ -64,14 +64,14 @@
         "1"
     ],
     "filament_wipe_distance": [
-        "2"
+        "1.2"
     ],
     "filament_z_hop": [
-        "0.3"
+        "0.4"
     ],
     "from": "User",
     "full_fan_speed_layer": [
-        "5"
+        "4"
     ],
     "hot_plate_temp": [
         "80"
@@ -83,10 +83,10 @@
     "is_custom_defined": "0",
     "name": "PETG Pro @Neptune 4 Max (OpenNept4une)",
     "nozzle_temperature": [
-        "245"
+        "240"
     ],
     "nozzle_temperature_initial_layer": [
-        "250"
+        "248"
     ],
     "nozzle_temperature_range_high": [
         "265"
@@ -95,7 +95,7 @@
         "230"
     ],
     "overhang_fan_speed": [
-        "75"
+        "85"
     ],
     "overhang_fan_threshold": [
         "25%"
@@ -107,7 +107,7 @@
         "1"
     ],
     "slow_down_layer_time": [
-        "10"
+        "12"
     ],
     "slow_down_min_speed": [
         "20"
